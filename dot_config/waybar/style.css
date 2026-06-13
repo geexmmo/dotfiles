@@ -1,0 +1,102 @@
+/* Solarized-dark minimal Waybar */
+
+* {
+    font-family: 'Hack', 'Font Awesome 6 Free', 'Font Awesome 6 Brands', monospace;
+    font-size: 15px;
+    min-height: 0;
+}
+
+window#waybar {
+    background: #002b36;
+    color: #839496;
+    border-bottom: 1px solid #073642;
+}
+
+#workspaces button {
+    padding: 0 6px;
+    background: transparent;
+    color: #586e75;
+}
+
+#workspaces button:hover {
+    background: #073642;
+    border: none;
+}
+
+#workspaces button.active {
+    color: #93a1a1;
+    background: #073642;
+}
+
+#workspaces button.urgent {
+    color: #002b36;
+    background: #dc322f;
+}
+
+#mode {
+    background: #268bd2;
+    color: #002b36;
+    padding: 0 8px;
+}
+
+#window {
+    color: #586e75;
+}
+
+#clock,
+#language,
+#battery,
+#network,
+#pulseaudio,
+#tray {
+    padding: 0 5px;
+}
+
+#clock {
+    color: #93a1a1;
+}
+
+#language {
+    color: #b58900;
+}
+
+#battery {
+    color: #839496;
+}
+
+#battery.charging, #battery.plugged {
+    color: #859900;
+}
+
+#battery.warning {
+    color: #b58900;
+}
+
+#battery.critical:not(.charging) {
+    color: #dc322f;
+}
+
+#network {
+    color: #839496;
+}
+
+#network.disconnected {
+    color: #dc322f;
+}
+
+#pulseaudio {
+    color: #839496;
+}
+
+#pulseaudio.muted {
+    color: #586e75;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background: #dc322f;
+}
