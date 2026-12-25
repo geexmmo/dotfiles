@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# Bootstrap packages for the Fedora Sway configuration synced via chezmoi.
+# Run once on a fresh Fedora Sway install (or after `chezmoi apply`).
+set -euo pipefail
+
+if [[ "$(id -u)" -eq 0 ]]; then
+    echo "Run this as your normal user (it calls sudo only for dnf)." >&2
+    exit 1
+fi
+
+packages=(
+    sway swaybg swayidle swaylock kanshi wlsunset
+    waybar dunst fuzzel foot flameshot
+    grim slurp wl-clipboard pavucontrol playerctl brightnessctl
+    pulseaudio-utils Thunar
+    xdg-desktop-portal-gtk xdg-desktop-portal-wlr
+    python3 python3-gobject gtk4 gtk4-layer-shell libnotify
+    jq iproute swayr rclone
+    source-foundry-hack-fonts fontawesome-6-brands-fonts fontawesome-6-free-fonts fira-code-nerd-fonts
+)
+
+echo "Installing packages: ${packages[*]}"
+sudo dnf install -y "${packages[@]}"
+
+echo "Creating local config directories..."
+mkdir -p "$HOME/.cache/waybar-ycal"
+
+echo "Enabling user services..."
+systemctl --user daemon-reload
+for unit in kanshi.service waybar-ycal.service; do
+    if [[ -f "$HOME/.config/systemd/user/$unit" ]]; then
+        systemctl --user enable --now "$unit"
+    fi
+done
+
+cat <<'EOF'
+
+Done. Things intentionally NOT synced by chezmoi (set up manually on the laptop):
+  - ~/.config/llm-usage/keys.env          (OpenCode/DeepSeek/Deepgram keys)
+  - ~/.config/waybar-ycal/credentials.json + ~/.cache/waybar-ycal/token.json (Google token)
+  - ~/.config/rclone/rclone.conf          (rclone Google Drive token)
+  - ~/.ssh/ and ~/.gnupg/                 (private keys; never put these in git)
+EOF

@@ -108,3 +108,10 @@ alias dnf="sudo dnf"
 export GPG_TTY=$(tty)
 gpg-connect-agent updatestartuptty /bye >/dev/null
 export SSH_AUTH_SOCK="$(gpgconf --list-dirs agent-ssh-socket)"
+
+# opencode
+export PATH="$HOME/.opencode/bin:$PATH"
+
+# mimocode
+export PATH="$HOME/.mimocode/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"

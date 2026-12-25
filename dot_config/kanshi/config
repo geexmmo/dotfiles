@@ -1,0 +1,8 @@
+profile config1 {
+    output HDMI-A-1 mode 2560x1440@144Hz position 0,0 scale 1.2
+    output DP-3 mode 2560x1440@120Hz position 2133,0 scale 1.3333333333
+}
+profile config2 {
+    output DP-2 mode 2560x1440@144Hz position 0,0 scale 1.2
+    output DP-1 mode 2560x1440@120Hz position 2133,0 scale 1.3333333333
+}

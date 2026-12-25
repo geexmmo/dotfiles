@@ -1,6 +1,11 @@
 {
     "height": 28,
-    "spacing": 6,
+    "spacing": 4,
+    "output": [
+        "DP-2",
+        "HDMI-A-1",
+        "eDP-1"
+    ],
     "modules-left": [
         "sway/workspaces",
         "sway/mode"
@@ -9,24 +14,33 @@
         "sway/window"
     ],
     "modules-right": [
-        "sway/language",
+        "custom/prev",
+        "custom/playpause",
+        "custom/next",
+        "mpris",
+        "custom/language",
         "pulseaudio",
-        "network",
+        "idle_inhibitor",
+        "custom/network",
+        "custom/llm-usage",
         "battery",
-        "clock",
+        "custom/ycal",
         "tray"
     ],
-
     "sway/mode": {
         "format": "{}"
     },
-
     "clock": {
         "format": "{:%H:%M}",
         "format-alt": "{:%Y-%m-%d}",
         "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
     },
-
+    "custom/ycal": {
+        "exec": "~/.config/waybar-ycal/bar.py",
+        "on-click": "~/.config/waybar-ycal/toggle.sh",
+        "interval": 60,
+        "return-type": "json"
+    },
     "battery": {
         "states": {
             "warning": 30,
@@ -35,27 +49,94 @@
         "format": "{capacity}% {icon}",
         "format-charging": "{capacity}% ",
         "format-plugged": "{capacity}% ",
-        "format-icons": ["", "", "", "", ""]
+        "format-icons": [
+            "",
+            "",
+            "",
+            "",
+            ""
+        ]
     },
-
-    "network": {
-        "format-wifi": "{signalStrength}% ",
-        "format-ethernet": " {ipaddr}",
-        "format-disconnected": "",
-        "format-alt": "{ifname}: {ipaddr}/{cidr}",
-        "tooltip-format": "{essid} via {gwaddr}"
-    },
-
     "pulseaudio": {
         "format": "{volume}% {icon}",
         "format-muted": "",
         "format-icons": {
-            "default": ["", "", ""]
+            "default": [
+                "",
+                "",
+                ""
+            ]
         },
         "on-click": "pavucontrol"
     },
-
+    "mpris": {
+        "format": "{dynamic}",
+        "format-paused": "{dynamic}",
+        "album-len": 0,
+        "dynamic-order": [
+            "title",
+            "artist"
+        ],
+        "dynamic-len": 38,
+        "max-length": 45,
+        "min-length": 30,
+        "on-click": "playerctl play-pause",
+        "on-click-right": "playerctl next",
+        "on-click-middle": "playerctl previous",
+        "tooltip-format": "{player}: {title} — {artist}"
+    },
+    "idle_inhibitor": {
+        "format": "{icon}",
+        "format-icons": {
+            "activated": "",
+            "deactivated": ""
+        }
+    },
     "tray": {
-        "spacing": 10
+        "spacing": 6
+    },
+    "custom/prev": {
+        "exec": "~/.config/waybar/media.sh prev",
+        "interval": 1,
+        "return-type": "json",
+        "on-click": "playerctl previous",
+        "tooltip": true
+    },
+    "custom/playpause": {
+        "exec": "~/.config/waybar/media.sh playpause",
+        "interval": 1,
+        "return-type": "json",
+        "on-click": "playerctl play-pause",
+        "tooltip": true
+    },
+    "custom/next": {
+        "exec": "~/.config/waybar/media.sh next",
+        "interval": 1,
+        "return-type": "json",
+        "on-click": "playerctl next",
+        "tooltip": true
+    },
+    "custom/network": {
+        "exec": "~/.config/waybar/net.sh",
+        "interval": 5,
+        "return-type": "json"
+    },
+    "sway/window": {
+        "format": "{title}",
+        "max-length": 40,
+        "tooltip": true,
+        "tooltip-format": "{title}"
+    },
+    "custom/llm-usage": {
+        "exec": "~/.local/bin/llm-usage --waybar",
+        "interval": 60,
+        "return-type": "json",
+        "tooltip": true
+    },
+    "custom/language": {
+        "exec": "~/.config/waybar/lang.sh",
+        "return-type": "json",
+        "restart-interval": 2,
+        "tooltip": true
     }
 }

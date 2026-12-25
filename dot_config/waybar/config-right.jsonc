@@ -1,0 +1,87 @@
+{
+    "height": 28,
+    "spacing": 4,
+    "output": [
+        "DP-1",
+        "DP-3"
+    ],
+    "modules-left": [
+        "sway/workspaces",
+        "sway/mode"
+    ],
+    "modules-center": [
+        "sway/window"
+    ],
+    "modules-right": [
+        "custom/language",
+        "pulseaudio",
+        "idle_inhibitor",
+        "battery",
+        "custom/ycal",
+        "tray"
+    ],
+    "sway/mode": {
+        "format": "{}"
+    },
+    "clock": {
+        "format": "{:%H:%M}",
+        "format-alt": "{:%Y-%m-%d}",
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
+    },
+    "custom/ycal": {
+        "exec": "~/.config/waybar-ycal/bar.py",
+        "on-click": "~/.config/waybar-ycal/toggle.sh",
+        "interval": 60,
+        "return-type": "json"
+    },
+    "battery": {
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{capacity}% {icon}",
+        "format-charging": "{capacity}% ",
+        "format-plugged": "{capacity}% ",
+        "format-icons": [
+            "",
+            "",
+            "",
+            "",
+            ""
+        ]
+    },
+    "pulseaudio": {
+        "format": "{volume}% {icon}",
+        "format-muted": "",
+        "format-icons": {
+            "default": [
+                "",
+                "",
+                ""
+            ]
+        },
+        "on-click": "pavucontrol"
+    },
+    "idle_inhibitor": {
+        "format": "{icon}",
+        "format-icons": {
+            "activated": "",
+            "deactivated": ""
+        }
+    },
+    "tray": {
+        "spacing": 6
+    },
+    "sway/window": {
+        "format": "{title}",
+        "max-length": 40,
+        "tooltip": true,
+        "tooltip-format": "{title}"
+    },
+    "custom/language": {
+        "exec": "~/.config/waybar/lang.sh",
+        "return-type": "json",
+        "restart-interval": 2,
+        "tooltip": true
+    }
+}

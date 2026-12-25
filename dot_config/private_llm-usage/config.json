@@ -1,0 +1,7 @@
+{
+    "show_on_bar": {
+        "opencode": true,
+        "deepseek": true,
+        "deepgram": false
+    }
+}
