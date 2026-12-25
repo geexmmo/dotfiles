@@ -1,10 +1,16 @@
 #!/usr/bin/env bash
 # Bootstrap packages for the Fedora Sway configuration synced via chezmoi.
 # Run once on a fresh Fedora Sway install (or after `chezmoi apply`).
-set -euo pipefail
+# Optional packages that are unavailable in the enabled repos are skipped.
+set -uo pipefail
 
 if [[ "$(id -u)" -eq 0 ]]; then
     echo "Run this as your normal user (it calls sudo only for dnf)." >&2
+    exit 1
+fi
+
+if ! command -v dnf >/dev/null 2>&1; then
+    echo "dnf not found; this script is for Fedora." >&2
     exit 1
 fi
 
@@ -14,28 +20,42 @@ packages=(
     grim slurp wl-clipboard pavucontrol playerctl brightnessctl
     pulseaudio-utils Thunar
     xdg-desktop-portal-gtk xdg-desktop-portal-wlr
-    python3 python3-gobject gtk4 gtk4-layer-shell libnotify
-    jq iproute swayr rclone sway-systemd
+    python3 python3-gobject python3-gobject-base gtk4 gtk4-layer-shell libnotify
+    jq iproute rclone sway-systemd
     zsh fzf git
-    source-foundry-hack-fonts fontawesome-6-brands-fonts fontawesome-6-free-fonts fira-code-nerd-fonts
+    source-foundry-hack-fonts fontawesome-6-brands-fonts fontawesome-6-free-fonts
 )
 
-echo "Installing packages: ${packages[*]}"
-sudo dnf install -y "${packages[@]}"
+# Not required for the desktop to work; skipped if not in enabled repos.
+optional_packages=(
+    swayr
+    fira-code-nerd-fonts
+)
+
+echo "Installing packages..."
+echo "  required: ${packages[*]}"
+echo "  optional: ${optional_packages[*]}"
+if ! sudo dnf install -y --skip-unavailable "${packages[@]}" "${optional_packages[@]}"; then
+    echo "Warning: dnf reported an error; continuing with what is installed." >&2
+fi
 
 if [[ ! -d "$HOME/.oh-my-zsh" ]]; then
     echo "Cloning Oh My Zsh..."
-    git clone --depth=1 https://github.com/ohmyzsh/ohmyzsh.git "$HOME/.oh-my-zsh"
+    if ! git clone --depth=1 https://github.com/ohmyzsh/ohmyzsh.git "$HOME/.oh-my-zsh"; then
+        echo "Warning: could not clone Oh My Zsh; zsh will work without its plugins." >&2
+    fi
 fi
 
 echo "Creating local config directories..."
 mkdir -p "$HOME/.cache/waybar-ycal"
 
 echo "Enabling user services..."
-systemctl --user daemon-reload
+systemctl --user daemon-reload 2>/dev/null || true
 for unit in kanshi.service waybar-ycal.service; do
     if [[ -f "$HOME/.config/systemd/user/$unit" ]]; then
-        systemctl --user enable --now "$unit"
+        if ! systemctl --user enable --now "$unit" 2>/dev/null; then
+            echo "Warning: could not enable $unit" >&2
+        fi
     fi
 done
 
